@@ -11,6 +11,7 @@ import { ProjectArtwork } from "@/components/case-study/ProjectArtwork";
 import { CaseNumbers } from "@/components/case-study/CaseNumbers";
 import { MedicineCaseStudy } from "@/components/case-study/MedicineCaseStudy";
 import { TokiCaseStudy } from "@/components/case-study/TokiCaseStudy";
+import { SwiggyCaseStudy } from "@/components/case-study/SwiggyCaseStudy";
 import styles from "@/components/case-study/case-study.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -34,6 +35,7 @@ export default async function CaseStudy({ params }: Props) {
   const nextSlug = workProjectSlugs[(mainIndex + 1) % workProjectSlugs.length];
   const next = mainIndex >= 0 ? projects.find(item => item.slug === nextSlug) : undefined;
   if (slug === "toki") return <TokiCaseStudy project={project} next={next} />;
+  if (slug === "swiggy-agent-workflow") return <SwiggyCaseStudy project={project} next={next} />;
   return (
     <article className={styles.caseStudy}>
       <header className={styles.hero}>
