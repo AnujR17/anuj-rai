@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8f3">
+    <title>Sahaj Clinic | Developer handoff</title>
+    <link rel="stylesheet" href="styles/tokens.css">
+    <link rel="stylesheet" href="styles/deliverable.css">
+  </head>
+  <body>
+    <header class="site-header"><a class="site-brand" href="screens.html"><span aria-hidden="true">+</span>Sahaj Clinic</a>
+      <nav aria-label="Deliverable"><a href="screens.html">Screens</a><a class="site-button" href="index.html">Open prototype</a></nav>
+    </header>
+    <main class="handoff-document">
+      <div class="intro"><h1>Developer handoff</h1><p>Mobile booking and schedule management for the clinic receptionist. Open <code>index.html</code> in a browser to run the prototype from a local copy of the source folder.</p></div>
+
+      <section aria-labelledby="files-title">
+        <h2 id="files-title">Component files</h2>
+        <table><thead><tr><th scope="col">File</th><th scope="col">Responsibility</th></tr></thead><tbody>
+          <tr><th scope="row"><code>index.html</code></th><td>Prototype entry point and accessible modal and feedback containers.</td></tr>
+          <tr><th scope="row"><code>src/components/shared.js</code></th><td>Clinic header, doctor picker, view switcher, urgency badge, icons, and empty state.</td></tr>
+          <tr><th scope="row"><code>src/components/schedule.js</code></th><td>Timeline, hour and day views, and completed, active, overlapping, held, confirmed, and available rows.</td></tr>
+          <tr><th scope="row"><code>src/components/requests.js</code></th><td>Request card, channel and receipt time, overlap summary, and state-dependent actions.</td></tr>
+          <tr><th scope="row"><code>src/components/dialogs.js</code></th><td>Suggest time, record the doctor’s decision, and add a request.</td></tr>
+          <tr><th scope="row"><code>src/booking.js</code></th><td>Fictional records, active requests, time helpers, availability checks, and confirmation.</td></tr>
+          <tr><th scope="row"><code>src/app.js</code></th><td>View state, interaction handling, form validation, focus restoration, and status announcements.</td></tr>
+          <tr><th scope="row"><code>styles/tokens.css</code><br><code>styles/clinic.css</code></th><td>Color, type, radius, and motion tokens with responsive component styles.</td></tr>
+          <tr><th scope="row"><code>screens.html</code><br><code>styles/deliverable.css</code></th><td>Screen gallery and shared presentation styles for this handoff.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section aria-labelledby="states-title">
+        <h2 id="states-title">Interaction and state</h2>
+        <ul>
+          <li><strong>Schedule.</strong> Show the active consultation and its expected finish beside the next slot. Hour and Day use the same time column and visit cards. The doctor picker scopes both views.</li>
+          <li><strong>Overlap.</strong> Two pending requests can target one slot. The slot stays unconfirmed while the receptionist reviews the requests. A contested original slot has no routine approval action.</li>
+          <li><strong>Severity.</strong> Red means Severe, amber means Unwell, and green means Routine. Every badge has a text label. Severe reflects the patient’s report and enters doctor review. Booking through that path requires the receptionist to record the doctor’s decision.</li>
+          <li><strong>Suggested times.</strong> Show the first three available times with the same doctor. Selecting an offer holds the slot. Record acceptance to confirm it, or release the hold and return the request to pending.</li>
+          <li><strong>Add request.</strong> Record an incoming phone, WhatsApp, or walk-in request. Routine or unwell requests can be approved when the doctor and slot are available and uncontested.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="motion-title">
+        <h2 id="motion-title">Calm interaction</h2>
+        <p>Use 140 ms for control feedback and 180 ms for a sheet’s opacity and 9 px of vertical movement, with <code>cubic-bezier(.4, 0, .2, 1)</code>. Keep the schedule and requests anchored in the same layout. Reduced motion sets both timings to zero. Use native modal focus, Escape to close, a visible Close button, and a live status message for changes.</p>
+      </section>
+
+      <section aria-labelledby="integration-title">
+        <h2 id="integration-title">Production decisions</h2>
+        <p>The demo models a two-hour clinic session, a 15-minute routine visit, and two doctors. Both overlapping requests explicitly target Dr. Meera Shah. This browser-only prototype uses fictional records and simulates booking and message outcomes. Fees remain outside this appointment flow.</p>
+        <p>For integration, agree on the clinic’s severity review process, alternate-doctor consent, hold expiry, and overrun handling. Make the server the authority for slot availability, booking, and holds. Revalidate and reserve atomically when the receptionist submits, and preserve the request if the slot changes. Surface actual WhatsApp delivery and replies when that integration is available. Use clinic-authorized access for real patient records.</p>
+        <p>To test the design with a receptionist, ask them to handle the overlap during a mock phone interruption. Observe whether they notice the severe report, keep the correct doctor, and offer a time without double booking. Compare time to a correct decision with the paper workflow.</p>
+      </section>
+    </main>
+  </body>
+</html>
